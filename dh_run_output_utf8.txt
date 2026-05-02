@@ -1,0 +1,129 @@
+﻿
+====================================================
+  Diffie-Hellman Key Exchange within IKE
+  College Project ΓÇö Network Security
+====================================================
+
+====================================================
+  COMPLETE DRY RUN  (Step-by-Step)
+====================================================
+
+  Given: p=23, g=5, a=6, b=15
+
+  STEP 1 ΓÇö Alice computes Public Key A
+    A = g^a mod p
+    A = 5^6 mod 23
+    A = 15625 mod 23
+    A = 8
+
+  STEP 2 ΓÇö Bob computes Public Key B
+    B = g^b mod p
+    B = 5^15 mod 23
+    B = 30517578125 mod 23
+    B = 19
+
+  STEP 3 ΓÇö Public Key Exchange
+    Alice sends A = 8  ΓåÆ  Bob
+    Bob   sends B = 19  ΓåÆ  Alice
+
+  STEP 4 ΓÇö Alice computes Shared Secret
+    Shared = B^a mod p = 19^6 mod 23 = 2
+
+  STEP 5 ΓÇö Bob computes Shared Secret
+    Shared = A^b mod p = 8^15 mod 23 = 2
+
+  STEP 6 ΓÇö Verification
+    Alice's key = 2
+    Bob's   key = 2
+    Γ£ö  MATCH ΓÇö Shared secret = 2
+
+====================================================
+  IKE Phase 1: Diffie-Hellman Key Exchange
+====================================================
+
+  [PUBLIC PARAMETERS]
+    Prime (p)     = 23
+    Generator (g) = 5
+
+  [ALICE]
+    Private key (a)  = 6  ΓåÉ kept secret
+    Public  key  A   = 5^6 mod 23  =  8
+
+  [BOB]
+    Private key (b)  = 15  ΓåÉ kept secret
+    Public  key  B   = 5^15 mod 23  =  19
+
+  [KEY EXCHANGE OVER NETWORK]
+    Alice  ΓöÇΓöÇ  sends A = 8  ΓöÇΓöÇΓåÆ  Bob
+    Bob    ΓöÇΓöÇ  sends B = 19  ΓöÇΓöÇΓåÆ  Alice
+
+  [SHARED SECRET COMPUTATION]
+    Alice: Shared = B^a mod p = 19^6 mod 23 = 2
+    Bob  : Shared = A^b mod p = 8^15 mod 23 = 2
+
+  Γ£ö  [SUCCESS] Shared Secret Key = 2
+  Γ£ö  Both parties hold the SAME key!
+
+====================================================
+  IKE Phase 2: IPsec SA ΓÇö Encryption Tunnel
+====================================================
+
+  [IPsec SA] Session key established : 2
+  [IPsec SA] Encryption algorithm    : AES (simulated)
+  [IPsec SA] Integrity algorithm     : HMAC-SHA256 (simulated)
+  [IPsec SA] Secure tunnel           : ACTIVE
+  [IPsec SA] All further data is now encrypted.
+
+====================================================
+  SECURITY ANALYSIS
+====================================================
+
+  What attacker can SEE:
+    p = 23,  g = 5,  A = 8,  B = 19
+
+  What attacker CANNOT find:
+    Private key 'a' from A = g^a mod p
+    Private key 'b' from B = g^b mod p
+
+  WHY? ΓÇö Discrete Logarithm Problem:
+    Reversing modular exponentiation is
+    computationally infeasible for large primes.
+    Real DH uses 2048-bit or 4096-bit primes.
+    Even supercomputers cannot crack it.
+
+====================================================
+  RANDOM KEY DEMO
+====================================================
+
+  Random private keys: a = 15,  b = 19
+====================================================
+  IKE Phase 1: Diffie-Hellman Key Exchange
+====================================================
+
+  [PUBLIC PARAMETERS]
+    Prime (p)     = 23
+    Generator (g) = 5
+
+  [ALICE]
+    Private key (a)  = 15  ΓåÉ kept secret
+    Public  key  A   = 5^15 mod 23  =  19
+
+  [BOB]
+    Private key (b)  = 19  ΓåÉ kept secret
+    Public  key  B   = 5^19 mod 23  =  7
+
+  [KEY EXCHANGE OVER NETWORK]
+    Alice  ΓöÇΓöÇ  sends A = 19  ΓöÇΓöÇΓåÆ  Bob
+    Bob    ΓöÇΓöÇ  sends B = 7  ΓöÇΓöÇΓåÆ  Alice
+
+  [SHARED SECRET COMPUTATION]
+    Alice: Shared = B^a mod p = 7^15 mod 23 = 14
+    Bob  : Shared = A^b mod p = 19^19 mod 23 = 14
+
+  Γ£ö  [SUCCESS] Shared Secret Key = 14
+  Γ£ö  Both parties hold the SAME key!
+
+====================================================
+  Program Complete
+====================================================
+
